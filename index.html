@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102e26">
+
+    <title>For Zaazo | 2027</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Pinyon+Script&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- الخلفية -->
+
+    <video id="bgVideo"
+       autoplay
+       muted
+       loop
+       playsinline
+       poster="./assets/backgrounds/christmas-bg.png">
+
+    <source src="./assets/backgrounds/christmas-bg.mp4"
+            type="video/mp4">
+
+</video>
+
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <div id="stars" aria-hidden="true"></div>
+
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <!-- رسمة البطة -->
+
+    <svg class="svg-library" aria-hidden="true"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <symbol id="christmasDuck" viewBox="0 0 200 200">
+
+            <defs>
+
+                <linearGradient id="duckColor"
+                    x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffe58a"/>
+                    <stop offset="100%" stop-color="#efac29"/>
+                </linearGradient>
+
+                <linearGradient id="hatColor"
+                    x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e64548"/>
+                    <stop offset="100%" stop-color="#911c30"/>
+                </linearGradient>
+
+            </defs>
+
+            <!-- الضل -->
+
+            <ellipse cx="100" cy="181" rx="65" ry="9"
+                     fill="#3a2716" opacity=".16"/>
+
+            <!-- الجسم -->
+
+            <path d="M40 116
+                     Q22 112 20 99
+                     Q12 146 45 162
+                     Q80 186 131 168
+                     Q167 155 155 123
+                     Q135 95 90 107 Z"
+                  fill="url(#duckColor)"
+                  stroke="#d79b27"
+                  stroke-width="2"/>
+
+            <!-- الجناح -->
+
+            <path d="M50 129
+                     Q77 111 108 138
+                     Q89 166 60 151
+                     Q50 145 50 129"
+                  fill="#f5bb3d"
+                  stroke="#dda330"
+                  stroke-width="2"/>
+
+            <!-- الرأس -->
+
+            <circle cx="115" cy="85" r="49"
+                    fill="url(#duckColor)"
+                    stroke="#e3ac37"
+                    stroke-width="2"/>
+
+            <!-- المنقار -->
+
+            <path d="M142 92
+                     Q183 80 181 100
+                     Q177 115 141 107
+                     Q132 99 142 92"
+                  fill="#ed8730"
+                  stroke="#d27624"
+                  stroke-width="2"/>
+
+            <path d="M146 101 Q162 105 177 99"
+                  fill="none"
+                  stroke="#ba5d1b"
+                  stroke-width="1.5"/>
+
+            <!-- العين -->
+
+            <ellipse cx="132" cy="79" rx="6.5" ry="8"
+                     fill="#32251e"/>
+
+            <circle cx="134" cy="76" r="2.5"
+                    fill="white"/>
+
+            <!-- الخد -->
+
+            <ellipse cx="111" cy="98" rx="11" ry="6"
+                     fill="#f18b72" opacity=".65"/>
+
+            <!-- الكوفية -->
+
+            <path d="M72 113 Q105 134 145 115"
+                  fill="none"
+                  stroke="#ad2637"
+                  stroke-width="14"
+                  stroke-linecap="round"/>
+
+            <path d="M83 120 L67 149"
+                  stroke="#ad2637"
+                  stroke-width="13"
+                  stroke-linecap="round"/>
+
+            <path d="M72 139 L81 144"
+                  stroke="#f9edd2"
+                  stroke-width="4"/>
+
+            <!-- طاقية الكريسماس -->
+
+            <path d="M65 57
+                     Q73 15 113 16
+                     Q139 14 168 48
+                     Q143 33 147 60 Z"
+                  fill="url(#hatColor)"/>
+
+            <path d="M70 57 Q110 43 148 61"
+                  fill="none"
+                  stroke="#fff8e9"
+                  stroke-width="19"
+                  stroke-linecap="round"/>
+
+            <circle cx="169" cy="48" r="12"
+                    fill="#fff8e9"/>
+
+            <!-- لمعة -->
+
+            <path d="M84 75 Q87 63 99 61"
+                  fill="none"
+                  stroke="#fff1ae"
+                  stroke-width="5"
+                  stroke-linecap="round"/>
+
+        </symbol>
+
+    </svg>
+
+    <!-- شاشة الباسورد -->
+
+    <main id="loginScreen" class="screen">
+
+        <div class="login-card" id="loginCard">
+
+            <div class="card-border"></div>
+
+            <div class="ornament">✦</div>
+
+            <!-- Ham bozo & Zaazo -->
+
+<div class="characters-stage" id="duck">
+
+    <div class="character hambozo-character">
+
+        <img
+            src="./assets/characters/hambozo.png"
+            alt="حمبوزو"
+            class="character-image"
+            draggable="false"
+        >
+
+    </div>
+
+    <div class="character zaazo-character">
+
+        <img
+            src="./assets/characters/zaazo.png"
+            alt="زرزور"
+            class="character-image"
+            draggable="false"
+        >
+
+    </div>
+
+</div>
+
+            <p class="small-title" dir="ltr">
+                A LITTLE SURPRISE FOR
+            </p>
+
+            <h1 class="name" dir="ltr">Zaazo</h1>
+
+            <div class="divider">
+                <span></span>
+                ✦
+                <span></span>
+            </div>
+
+            <h2>عندك هدية مستنياكي</h2>
+
+            <p class="description">
+                بس الأول الباسورد يا زرزور
+            </p>
+
+            <form id="passwordForm">
+
+                <input
+                    type="password"
+                    id="password"
+                    maxlength="6"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="••••••"
+                    aria-label="الباسورد"
+                    dir="ltr"
+                    required
+                >
+
+                <p id="errorMessage" aria-live="polite"></p>
+
+                <button type="submit" class="open-button">
+
+                    <span>افتحي الهدية</span>
+
+                    <span class="button-star">✧</span>
+
+                </button>
+
+            </form>
+
+            <p class="card-footer" dir="ltr">
+                WITH LOVE & LITTLE DUCKS
+            </p>
+
+        </div>
+
+        <p class="year-footer" dir="ltr">
+            ✦ &nbsp; 2 0 2 7 &nbsp; ✦
+        </p>
+
+    </main>
+
+    <!-- شاشة المعايدة -->
+
+    <section id="welcomeScreen" class="screen hidden">
+
+        <div class="welcome-card">
+
+            <div class="card-border"></div>
+
+            <div class="wax-seal">Z</div>
+
+            <p class="happy" dir="ltr">Happy New</p>
+
+            <h2 class="new-year" dir="ltr">YEAR</h2>
+
+            <h1 class="welcome-name" dir="ltr">Zaazo</h1>
+
+            <div class="year" dir="ltr">2027</div>
+
+            
+            <div class="welcome-ducks">
+    <img src="./assets/characters/hambozo.png"
+         alt="حمبوزو">
+
+    <img src="./assets/characters/zaazo.png"
+         alt="زرزور">
+</div>
+
+
+            <p class="greeting">
+                كل سنة وإنتي طيبة يا زرزور
+            </p>
+
+            <p class="signature">
+                من حمبوزو
+            </p>
+
+        </div>
+
+        <div class="next-container">
+
+            <span class="next-hint">دوسي عليا</span>
+
+            <button id="nextButton"
+        class="duck-button"
+        type="button"
+        aria-label="المرحلة التالية">
+
+    <img src="./assets/characters/hambozo.png"
+         alt=""
+         class="duck-button-image">
+
+</button>
+        </div>
+
+    </section>
+
+<section id="memoryScreen"
+         class="screen hidden"
+         aria-label="مرحلة الذكريات">
+
+    <article class="memory-card">
+
+        <p class="memory-kicker" dir="ltr">
+            OUR LITTLE MEMORIES
+        </p>
+
+        <h2 class="memory-title">ذكريات زرزور</h2>
+
+        <div class="memory-counter" dir="ltr">
+            <span id="memoryNumber">01</span>
+            <span> / 06</span>
+        </div>
+
+        <div class="polaroid">
+
+            <img id="memoryPhoto"
+                 class="memory-photo"
+                 alt=""
+                 hidden>
+
+            <div id="photoPlaceholder"
+                 class="photo-placeholder">
+
+                <span class="placeholder-icon">📸</span>
+
+                <strong id="placeholderTitle">
+                    الصورة 01
+                </strong>
+
+                <small id="placeholderPath">
+                    أضف الصورة في photos/1.jpg
+                </small>
+
+            </div>
+
+        </div>
+
+        <p id="memoryCaption" class="memory-caption">
+            تعليق الصورة هنكتبه بعدين ❤️
+        </p>
+
+        <div id="memoryDots"
+             class="memory-dots"
+             aria-hidden="true">
+
+            <span class="active"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    </article>
+
+    <button id="memoryBackButton"
+            class="memory-back"
+            type="button">
+        ↶ رجوع للكارت
+    </button>
+
+    <div class="next-container">
+
+        <span class="next-hint">الصورة التالية</span>
+
+        <button id="memoryNextButton"
+                class="duck-button"
+                type="button"
+                aria-label="الصورة التالية">
+
+            <img src="./assets/characters/hambozo.png"
+                 alt=""
+                 class="duck-button-image">
+
+        </button>
+
+    </div>
+
+</section>
+
+<section id="wishesScreen"
+         class="screen hidden"
+         aria-label="أمنياتي لزرزور في 2027">
+
+    <article class="wishes-card">
+
+        <p class="wishes-kicker" dir="ltr">
+            A FEW WISHES FOR YOU
+        </p>
+
+        <h2 class="wishes-title">أمنياتي ليكي في 2027</h2>
+
+        <div class="wishes-ducks" aria-hidden="true">
+            <img src="./assets/characters/hambozo.png" alt="">
+            <img src="./assets/characters/zaazo.png" alt="">
+        </div>
+
+        <p class="wishes-intro">
+            دي شوية أمنيات من حمبوزو لزرزور:
+        </p>
+
+        <ul class="wishes-list">
+            <li>سنة خفيفة على قلبك، مليانة ضحك وراحة وحاجات حلوة.</li>
+            <li>كل حاجة نفسك فيها تقرب منك وتتحقق واحدة واحدة.</li>
+            <li>تفضلي دايمًا وسط ناس تفرح بوجودك وتعرف قدرك.</li>
+            <li>وشاورما لحمة كتير… وآخر لقمة تبقى من نصيبك، مش حمبوزو 😂</li>
+            <li>وأفضل أعرف أزوّد ضحكة صغيرة في يومك، حتى من غير مناسبة.</li>
+        </ul>
+
+        <p class="wishes-signature">
+            من حمبوزو، اللي بيتمنى يشوفك مبسوطة دايمًا ✦
+        </p>
+
+    </article>
+
+    <button id="wishesBackButton"
+            class="memory-back"
+            type="button">
+        ↶ رجوع للصور
+    </button>
+
+    <div class="next-container">
+        <span class="next-hint">المفاجأة الجاية 🎁</span>
+
+        <button id="wishesNextButton"
+                class="duck-button"
+                type="button"
+                aria-label="المفاجأة التالية">
+            <img src="./assets/characters/hambozo.png"
+                 alt=""
+                 class="duck-button-image">
+        </button>
+    </div>
+
+    <div id="wishesNextNotice"
+         class="wishes-next-notice hidden"
+         role="status">
+    </div>
+
+</section>
+
+<section id="giftScreen" class="screen hidden" aria-label="هدية زرزور">
+
+    <article class="gift-card">
+        <p class="gift-kicker" dir="ltr">A LITTLE SURPRISE</p>
+        <h2 class="gift-title">لسه فيه هدية كمان 🎁</h2>
+        <p class="gift-instruction" id="giftPrompt">
+            دوسي على الصندوق يا زرزور
+        </p>
+
+        <div class="gift-scene" id="giftScene">
+
+            <div class="gift-rewards" aria-hidden="true">
+                <img class="gift-reward reward-hambozo"
+                     src="./assets/characters/hambozo.png" alt="">
+                <span class="gift-reward reward-candy">🍭</span>
+                <span class="gift-reward reward-sweets">🍬</span>
+                <span class="gift-reward reward-shawarma">🌯</span>
+                <img class="gift-reward reward-zaazo"
+                     src="./assets/characters/zaazo.png" alt="">
+            </div>
+
+            <button id="giftBoxButton"
+                    class="gift-box"
+                    type="button"
+                    aria-label="افتحي الهدية"
+                    aria-expanded="false">
+                <span class="gift-box-body">
+                    <span class="gift-box-ribbon"></span>
+                </span>
+                <span class="gift-box-lid">
+                    <span class="gift-bow"></span>
+                </span>
+            </button>
+
+        </div>
+
+        <p id="giftReveal" class="gift-reveal" hidden>
+            كنت هجيبلك شاورما بجد، بس معرفتش أحطها جوه اللينك 😂
+            <br>
+            فخدي شاورما افتراضية على حساب حمبوزو 🌯
+        </p>
+    </article>
+
+    <    <button id="giftBackButton"
+            class="memory-back"
+            type="button">
+        ↶ رجوع للأمنيات
+    </button>
+
+    <div class="next-container">
+        <span class="next-hint">الرسالة 💌</span>
+        <button id="giftNextButton"
+                class="duck-button"
+                type="button"
+                aria-label="الرسالة">
+            <img src="./assets/characters/hambozo.png"
+                 alt=""
+                 class="duck-button-image">
+        </button>
+    </div>
+
+</section>
+
+<section id="letterScreen" class="screen hidden" aria-label="رسالة حمبوزو">
+    <article class="letter-card">
+        <p class="letter-kicker" dir="ltr">FROM HAMBOZO</p>
+        <h2 class="letter-title">رسالة صغيرة لزرزور</h2>
+        <div class="letter-ducks" aria-hidden="true">
+            <img src="./assets/characters/hambozo.png" alt="">
+            <img src="./assets/characters/zaazo.png" alt="">
+        </div>
+        <p class="letter-hint" id="letterHint">دوسي على الختم عشان تفتحي الظرف</p>
+        <div class="envelope" id="envelope">
+            <button id="envelopeSealButton"
+                    class="envelope-seal"
+                    type="button"
+                    aria-label="افتحي الظرف">Z</button>
+            <div class="envelope-paper" id="envelopePaper" hidden>
+                <p id="letterDraft">الرسالة الحقيقية هتتكتب هنا بعدين. دي مساحة مؤقتة عشان نجرب الفتح بس.</p>
+                <p class="letter-sign">حمبوزو</p>
+            </div>
+        </div>
+    </article>
+    <button id="letterBackButton" class="memory-back" type="button">↶ رجوع للهدية</button>
+    <div class="next-container">
+        <span class="next-hint">النهاية ✨</span>
+        <button id="letterNextButton" class="duck-button" type="button" aria-label="النهاية">
+            <img src="./assets/characters/hambozo.png" alt="" class="duck-button-image">
+        </button>
+    </div>
+</section>
+
+<section id="finaleScreen" class="screen hidden" aria-label="النهاية">
+    <article class="finale-card">
+        <p class="finale-kicker" dir="ltr">HAPPY NEW YEAR</p>
+        <h2 class="finale-title" dir="ltr">Zaazo 2027</h2>
+        <div class="finale-ducks" aria-hidden="true">
+            <img src="./assets/characters/hambozo.png" alt="">
+            <img src="./assets/characters/zaazo.png" alt="">
+        </div>
+        <p class="finale-text">كل سنة وانتي طيبة يا زرزور</p>
+        <p class="finale-from">من حمبوزو</p>
+        <button id="replayButton" class="replay-button" type="button">نعيدها تاني ↻</button>
+    </article>
+</section>
+
+    <!-- الموسيقى -->
+
+    <audio id="music" preload="auto" loop>
+    <source src="./assets/music.mp3" type="audio/mpeg">
+</audio>
+    <button id="musicButton" class="music-button hidden"
+            aria-label="التحكم في الموسيقى">
+        ♪
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
